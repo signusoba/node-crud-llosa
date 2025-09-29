@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Create Employee</title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <div class="container">
+      <h3><a href="/employees">Employee List</a></h3>
+      <h1>Create New Employee</h1>
+      
+      <!-- Show validation errors if they exist -->
+      <% if (typeof errors !== 'undefined' && errors && errors.length > 0) { %>
+        <div style="background-color: #ffebee; border: 1px solid #f44336; padding: 10px; margin: 10px 0; border-radius: 4px;">
+          <strong style="color: #d32f2f;">Please fix the following errors:</strong>
+          <ul style="color: #d32f2f; margin: 5px 0;">
+            <% errors.forEach(function(error) { %>
+              <li><%= error %></li>
+            <% }); %>
+          </ul>
+        </div>
+      <% } %>
+
+      <form action="/employees/save" method="post">
+        <table>
+          <tbody>
+            <tr>
+              <td>Name</td>
+              <td>
+                <input type="text" 
+                       name="name" 
+                       value="<%= typeof employee !== 'undefined' && employee.name ? employee.name : '' %>" 
+                       required />
+              </td>
+            </tr>
+            <tr>
+              <td>Address</td>
+              <td>
+                <textarea name="address" required><%= typeof employee !== 'undefined' && employee.address ? employee.address : '' %></textarea>
+              </td>
+            </tr>
+            <tr>
+              <td>Position</td>
+              <td>
+                <input type="text" 
+                       name="position" 
+                       value="<%= typeof employee !== 'undefined' && employee.position ? employee.position : '' %>" 
+                       required />
+              </td>
+            </tr>
+            <tr>
+              <td>Salary</td>
+              <td>
+                <input type="number" 
+                       name="salary" 
+                       value="<%= typeof employee !== 'undefined' && employee.salary ? employee.salary : '' %>" 
+                       required />
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <button type="submit">Save Employee</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </form>
+    </div>
+  </body>
+</html>

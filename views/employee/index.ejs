@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Employee List</title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <div class="container">
+      <h3><a href="/employees/create">Create Employee</a></h3>
+      <h1>Employee List</h1>
+      <% if(employees.length > 0) { %>
+        <table class="list-table">
+          <thead>
+            <tr>
+              <th>Employee Name</th>
+              <th>Position</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% for(var i=0; i < employees.length; i++) { %>
+              <tr>
+                <td><a href="/employees/show/<%= employees[i]._id%>"><%= employees[i].name%></a></td>
+                <td><%= employees[i].position%></td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      <% } else { %>
+        <div style="text-align: center; padding: 20px; background-color: #f9f9f9; border: 2px solid #ddd; border-radius: 6px; margin: 20px 0;">
+          <h2 style="color: #555; margin-bottom: 10px;">No Employees Found</h2>
+          <p style="color: #777; margin-bottom: 15px;">Your employee database is currently empty.</p>
+          <a href="/employees/create" style="display: inline-block; background-color: #00AE4D; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">Add First Employee</a>
+        </div>
+      <% } %>
+    </div>
+  </body>
+</html>
